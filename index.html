@@ -476,8 +476,7 @@ Copyright 2003–2021 B. Jackowski and J. M. Nowacki, on behalf of TeX Users Gro
     <p class="venue-name" id="location-venue">Casa Cósmica</p>
     <address id="location-address">Rua Hilário Magro Júnior, 619 – Butantã<br>São Paulo – SP, Brasil</address>
     <div class="actions">
-      <a class="action sage" id="maps-link" target="_blank" rel="noopener noreferrer"><span data-i18n="maps">Abrir no Google Maps</span><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="action sage" id="route-link" target="_blank" rel="noopener noreferrer"><span data-i18n="route">Traçar rota</span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="action sage" id="route-link" target="_blank" rel="noopener noreferrer"><span data-i18n="route">Como chegar</span><span class="arrow" aria-hidden="true">↗</span></a>
       <a class="action sage" id="calendar-link" target="_blank" rel="noopener noreferrer"><span data-i18n="calendar">Salvar na agenda</span><span class="arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="dress-note">
@@ -539,7 +538,7 @@ const I18N={
   pt:{
     skip:"Ir para o convite",draft:"Rascunho",language:"Idioma",nav:"Seções do convite",
     invite:"Convidam para seu casamento",location:"Local",program:"O nosso dia",rsvp:"R.S.V.P. & presentes",
-    maps:"Abrir no Google Maps",route:"Traçar rota",calendar:"Salvar na agenda",
+    route:"Como chegar",calendar:"Salvar na agenda",
     deadline:"Confirmações até",
     siteLink:"Confirmação de Presença e Lista de Presentes",
     dressLabel:"Traje:",dressCode:"Esporte fino leve (verão).",dressHint:"Sugerimos tecidos leves e salto grosso para maior conforto no jardim.",
@@ -548,7 +547,7 @@ const I18N={
   de:{
     skip:"Zur Einladung springen",draft:"Entwurf",language:"Sprache",nav:"Abschnitte der Einladung",
     invite:"Laden Sie herzlich zu ihrer Hochzeit ein",location:"Ort",program:"Unser Tag",rsvp:"R.S.V.P. & Geschenke",
-    maps:"In Google Maps öffnen",route:"Route planen",calendar:"Im Kalender speichern",
+    route:"Anfahrt",calendar:"Im Kalender speichern",
     deadline:"Bitte antworten Sie bis zum",
     siteLink:"Teilnahmebestätigung und Geschenkliste",
     dressLabel:"Dresscode:",dressCode:"Sommerlich-elegante Kleidung (Smart Casual).",dressHint:"Wir empfehlen leichte Stoffe und Schuhe mit Blockabsatz für mehr Komfort im Garten.",
@@ -580,7 +579,6 @@ function phoneNumber(){const n=String(CONFIG.whatsapp||"").replace(/\D/g,"");ret
 function whatsAppURL(message){return "https://wa.me/"+phoneNumber()+"?text="+encodeURIComponent(message)}
 function createLinks(){
   const address=CONFIG.venue+", "+CONFIG.address.join(", ");
-  $("maps-link").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);
   $("route-link").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(address);
   const query=new URLSearchParams({action:"TEMPLATE",text:fullNames()+" — "+t("event"),dates:calendarDate(CONFIG.start)+"/"+calendarDate(CONFIG.end),ctz:CONFIG.timeZone,location:address});
   $("calendar-link").href="https://calendar.google.com/calendar/render?"+query;
