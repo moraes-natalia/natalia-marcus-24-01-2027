@@ -110,7 +110,6 @@ h2,.program time{color:#adb2a7}
 .rsvp-deadline{display:grid;gap:7px;margin:0 0 28px}
 .rsvp-date-lines{display:grid;gap:3px}
 .rsvp-deadline-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);line-height:1.5}
-.external-help{font-size:12px;color:var(--quiet);line-height:1.7;margin:17px 0 0}
 @media(prefers-contrast:more){.hero h1,h2,.program time{color:#60695b}}
  .dress-note{border-top:1px solid var(--rule);margin-top:26px;padding-top:19px;color:var(--quiet);font-family:var(--detail);font-style:normal;font-weight:400;font-size:14px;line-height:1.4;letter-spacing:.025em}
 .dress-note p{margin:0}
@@ -507,7 +506,6 @@ Copyright 2003–2021 B. Jackowski and J. M. Nowacki, on behalf of TeX Users Gro
     <div class="actions single-site-action">
       <a class="action sage" id="wedding-site" href="https://noivos.casar.com/nataliaemarcus-24-01-2027" target="_blank" rel="noopener noreferrer" data-i18n="siteLink">Confirmação de Presença e Lista de Presentes</a>
     </div>
-    <p class="external-help" id="rsvp-help" lang="de" hidden>Wählen Sie auf der Hochzeitsseite „Confirme sua presença“ (Teilnahme bestätigen). Geben Sie unter „Nome do convite“ den Namen Ihrer Einladung ein und wählen Sie „Pesquisar“ (Suchen).</p>
   </section>
 </main>
 <footer class="site-footer" id="contact-footer" hidden><a id="contact" target="_blank" rel="noopener noreferrer" data-i18n="contact">Dúvidas? Fale conosco pelo WhatsApp</a></footer>
@@ -548,8 +546,8 @@ const I18N={
     skip:"Zur Einladung springen",draft:"Entwurf",language:"Sprache",nav:"Abschnitte der Einladung",
     invite:"Laden Sie herzlich zu ihrer Hochzeit ein",location:"Ort",program:"Unser Tag",rsvp:"R.S.V.P. & Geschenke",
     route:"Anfahrt",calendar:"Im Kalender speichern",
-    deadline:"Bitte antworten Sie bis zum",
-    siteLink:"Teilnahmebestätigung und Geschenkliste",
+    deadline:"Rückmeldung bis",
+    siteLink:"Rückmeldung & Geschenkliste",
     dressLabel:"Dresscode:",dressCode:"Sommerlich-elegante Kleidung (Smart Casual).",dressHint:"Wir empfehlen leichte Stoffe und Schuhe mit Blockabsatz für mehr Komfort im Garten.",
     contact:"Fragen? Kontaktieren Sie uns über WhatsApp",question:"Guten Tag! Ich habe eine Frage zur Hochzeit von",event:"Hochzeit"
   }
@@ -612,7 +610,6 @@ function render(){
     time.dateTime=item.time;time.textContent=timeLabel(item.time);label.className="schedule-title";
     label.textContent=item[language];li.append(time,label);return li;
   }));
-  $("rsvp-help").hidden=language!=="de";
   createLinks();
 }
 function setLanguage(value){language=value;try{localStorage.setItem("natalia-marcus-lang",value)}catch{}render()}
